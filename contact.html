@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1 class="page-title">Contact</h1>
+  <div class="row g-5">
+    <div class="col-xl-7">
+      <form method="post" novalidate class="contact-form">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-solid">Send Message</button>
+      </form>
+    </div>
+    <div class="col-xl-5">
+      {% if profile %}
+      <dl class="facts">
+        <div><dt><i class="bi bi-envelope"></i>Email</dt><dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd></div>
+        {% if profile.phone %}<div><dt><i class="bi bi-telephone"></i>Telefone</dt><dd>{{ profile.phone }}</dd></div>{% endif %}
+        {% if profile.hometown %}<div><dt><i class="bi bi-geo-alt"></i>Fatin</dt><dd>{{ profile.hometown }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

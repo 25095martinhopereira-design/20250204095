@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="wrap hero">
+  {% if profile %}
+  <div class="row align-items-center g-5">
+    <div class="col-xl-7 order-2 order-xl-1">
+      <h1 class="hero-name">{{ profile.fullname }}</h1>
+      <p class="hero-role">{{ profile.profession }}</p>
+      <p class="hero-tagline">{{ profile.tagline }}</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="{% url 'contact' %}" class="btn btn-solid">Contact Me</a>
+        <a href="{% url 'projects' %}" class="btn btn-line">Haree projetu</a>
+      </div>
+    </div>
+    <div class="col-xl-5 order-1 order-xl-2 d-flex justify-content-center">
+      <figure class="polaroid">
+        {% if profile.photo %}
+          <img src="{{ profile.photo.url }}" alt="Fotografia {{ profile.fullname }}">
+        {% else %}
+          <img src="{% static 'images/profile.jpg' %}" alt="Fotografia {{ profile.fullname }}">
+        {% endif %}
+        {% if profile.hometown %}<figcaption>{{ profile.hometown }}</figcaption>{% endif %}
+      </figure>
+    </div>
+  </div>
+
+  {% if top_skills %}
+  <div class="chip-row" aria-label="Skills prinsipál">
+    {% for s in top_skills %}<span class="chip">{{ s.skill_name }}</span>{% endfor %}
+  </div>
+  {% endif %}
+  {% else %}
+  <h1 class="hero-name">Portfolio</h1>
+  <p class="hero-tagline">Perfil seidauk kria. Tama iha <a href="{% url 'admin:index' %}">Admin Dashboard</a> no hatama dadus iha <strong>Profile</strong>.</p>
+  {% endif %}
+</section>
+
+{% if featured %}
+<section class="wrap pb-5">
+  <h2 class="section-title">Projetu foun</h2>
+  <div class="row g-4">
+    {% for p in featured %}
+    <div class="col-md-4">
+      <a class="mini-project" href="{% url 'projects' %}">
+        {% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% else %}<div class="mini-ph"><i class="bi bi-code-square"></i></div>{% endif %}
+        <span>{{ p.title }}</span>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

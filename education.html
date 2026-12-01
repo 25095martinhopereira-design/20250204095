@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Education{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1 class="page-title">Education</h1>
+  {% if items %}
+  <div class="ledger">
+    {% for e in items %}
+    <article class="ledger-row">
+      <div class="ledger-when">{{ e.year_from }}<span>{% if e.year_to %}{{ e.year_to }}{% else %}Agora{% endif %}</span></div>
+      <div>
+        <h2 class="ledger-title">{{ e.school }}</h2>
+        <p class="ledger-sub">{{ e.get_degree_display }}{% if e.major %}, {{ e.major }}{% endif %}</p>
+        {% if e.notes %}<p class="mb-0">{{ e.notes|linebreaksbr }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Edukasaun seidauk iha. Hatama iha Admin Dashboard.</p>
+  {% endif %}
+</section>
+{% endblock %}

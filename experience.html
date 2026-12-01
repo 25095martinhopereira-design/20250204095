@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Experience{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1 class="page-title">Experience</h1>
+  {% if items %}
+  <div class="ledger">
+    {% for x in items %}
+    <article class="ledger-row">
+      <div class="ledger-when">{{ x.date_from|date:"M Y" }}<span>{% if x.date_to %}{{ x.date_to|date:"M Y" }}{% else %}Agora{% endif %}</span></div>
+      <div>
+        <h2 class="ledger-title">{{ x.role }}</h2>
+        <p class="ledger-sub">{{ x.organization }}</p>
+        {% if x.details %}<p class="mb-0">{{ x.details|linebreaksbr }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Esperiénsia seidauk iha.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1 class="page-title">Projects</h1>
+  {% if items %}
+  {% for p in items %}
+  <article class="project-row">
+    <div class="project-media">
+      {% if p.cover %}<img src="{{ p.cover.url }}" alt="Foto {{ p.title }}" loading="lazy">{% else %}<div class="project-ph" aria-hidden="true"><i class="bi bi-code-square"></i></div>{% endif %}
+    </div>
+    <div class="project-text">
+      <h2 class="project-title">{{ p.title }}</h2>
+      <p>{{ p.summary|linebreaksbr }}</p>
+      <p class="chips">{% for t in p.tech_list %}<span class="chip chip-sm">{{ t }}</span>{% endfor %}</p>
+      <div class="d-flex gap-3">
+        {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Haree projetu</a>{% endif %}
+        {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+  {% else %}
+  <p class="empty">Projetu seidauk iha. Hatama iha Admin Dashboard.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1 class="page-title">Skills</h1>
+  {% if groups %}
+  <div class="row g-5">
+    {% for group, list in groups.items %}
+    <div class="col-lg-6">
+      <h2 class="sub-title">{{ group }}</h2>
+      {% for s in list %}
+      <div class="meter">
+        <div class="meter-head">
+          <span>{% if s.icon_class %}<i class="{{ s.icon_class }}"></i>{% endif %}{{ s.skill_name }}</span>
+          <span class="meter-val">{{ s.proficiency }}%</span>
+        </div>
+        <div class="meter-bar" role="progressbar" aria-label="{{ s.skill_name }}" aria-valuenow="{{ s.proficiency }}" aria-valuemin="0" aria-valuemax="100">
+          <span style="--level: {{ s.proficiency }}%"></span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Skills seidauk iha. Hatama iha Admin Dashboard.</p>
+  {% endif %}
+</section>
+{% endblock %}

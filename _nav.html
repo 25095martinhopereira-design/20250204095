@@ -1,0 +1,11 @@
+{% with current=request.resolver_match.url_name %}
+<ul class="nav-list">
+  <li><a href="{% url 'home' %}" class="{% if current == 'home' %}active{% endif %}"><i class="bi bi-house-door"></i>Home</a></li>
+  <li><a href="{% url 'about' %}" class="{% if current == 'about' %}active{% endif %}"><i class="bi bi-person"></i>About Me</a></li>
+  <li><a href="{% url 'education' %}" class="{% if current == 'education' %}active{% endif %}"><i class="bi bi-mortarboard"></i>Education</a></li>
+  <li><a href="{% url 'skills' %}" class="{% if current == 'skills' %}active{% endif %}"><i class="bi bi-braces"></i>Skills</a></li>
+  <li><a href="{% url 'projects' %}" class="{% if current == 'projects' %}active{% endif %}"><i class="bi bi-folder2-open"></i>Projects</a></li>
+  <li><a href="{% url 'experience' %}" class="{% if current == 'experience' %}active{% endif %}"><i class="bi bi-briefcase"></i>Experience</a></li>
+  <li><a href="{% url 'contact' %}" class="{% if current == 'contact' %}active{% endif %}"><i class="bi bi-envelope"></i>Contact</a></li>
+</ul>
+{% endwith %}
